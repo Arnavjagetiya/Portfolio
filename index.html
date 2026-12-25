@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnav Jagetiya — Robotics, Code & Research</title>
+<meta name="description" content="Arnav Jagetiya — IB Diploma student in Mumbai working across robotics, programming and AI research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   RESET + TOKENS
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html,body,h1,h2,h3,p,figure,blockquote,dl,dd,dt,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+:root{
+  --canvas:#ffffff;
+  --surface-grey:#f3f3f3;
+  --surface-dark:#191917;
+  --ink:#191917;
+  --ink-muted:rgba(25,25,23,0.6);
+  --ink-faint:rgba(25,25,23,0.3);
+  --on-dark:#ffffff;
+  --on-dark-muted:rgba(255,255,255,0.6);
+  --on-dark-faint:rgba(255,255,255,0.3);
+  --line:rgba(25,25,23,0.2);
+  --line-strong:rgba(25,25,23,0.4);
+  --line-on-dark:rgba(255,255,255,0.2);
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ease-quart:cubic-bezier(0.165,0.84,0.44,1);
+}
+
+/* Rem-based adaptive grid */
+html{font-size:16px}
+@media (max-width:1920px){html{font-size:0.833333vw}}
+@media (max-width:1440px){html{font-size:1.111111vw}}
+@media (max-width:1024px){html{font-size:1.5625vw}}
+@media (max-width:640px){html{font-size:4.444444vw}}
+
+body{background:#ffffff;color:#191917;font-family:var(--sans);font-size:1rem;line-height:1.5;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-transform:none;letter-spacing:-0.01em;line-height:1.12}
+::selection{background:#191917;color:#ffffff}
+:focus-visible{outline:1px dashed currentColor;outline-offset:0.25rem}
+html.menu-open{overflow:hidden;height:100%;position:relative}
+
+/* ============================================================
+   SHARED PRIMITIVES
+   ============================================================ */
+.container{max-width:120rem;margin-inline:auto;width:100%}
+.section{position:relative;padding:6rem 1.5rem;background:var(--canvas)}
+.section--grey{background:var(--surface-grey)}
+.rule-dashed{border-top:1px dashed var(--line)}
+.anchor{scroll-margin-top:6rem}
+.grid12{display:grid;grid-template-columns:1fr;gap:3rem}
+.serif{font-family:var(--serif)}
+.accent{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none}
+.sans-h{font-family:var(--sans);font-weight:500;letter-spacing:0;line-height:1.25}
+
+.eyebrow{display:inline-flex;align-items:center;gap:0.75rem;font-size:0.75rem;text-transform:uppercase;
+  letter-spacing:0.2em;color:var(--ink-muted)}
+.eyebrow::before{content:"";width:2rem;height:1px;background:var(--ink-muted);flex:none}
+.eyebrow--dark{color:var(--on-dark-muted)}
+.eyebrow--dark::before{background:var(--on-dark-muted)}
+
+.section-heading .eyebrow{margin-bottom:1.5rem}
+.section-heading h2{max-width:18ch;font-size:2.25rem;color:var(--ink)}
+
+.cta{display:inline-flex;align-items:center;gap:0.75rem;padding:1rem 2rem;font-size:0.875rem;
+  text-transform:uppercase;letter-spacing:0.14em;transition:background-color .3s,color .3s,opacity .3s}
+.cta .arrow{display:inline-block;transition:transform .4s var(--ease-out)}
+.cta--solid{background:#191917;color:#fff}
+.cta--ghost{border:1px dashed var(--line);color:#191917}
+.cta--dark{background:#fff;color:#191917}
+.cta--dark-ghost{border:1px dashed var(--line-on-dark);color:#fff}
+
+.lead{font-size:1.125rem;line-height:1.625;color:var(--ink-muted)}
+.meta-label{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.18em;color:var(--ink-faint)}
+
+/* Ratio-locked image plate + photo placeholder */
+.plate{position:relative;overflow:hidden;width:100%;aspect-ratio:810/975;background:var(--surface-grey)}
+.plate>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plate--3x4{aspect-ratio:3/4}
+.plate--3x2{aspect-ratio:3/2}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0.75rem;text-align:center;padding:1.5rem;color:var(--ink-faint)}
+.ph::before{content:"";position:absolute;inset:1rem;border:1px dashed var(--line)}
+.ph__mark{width:0.75rem;height:0.75rem;border:1px solid currentColor;transform:rotate(45deg)}
+.ph__label{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.2em;color:var(--ink-muted)}
+.ph__hint{font-size:0.75rem;letter-spacing:0.04em}
+
+/* ============================================================
+   MOTION (only when JS is running; reduced-motion shows all)
+   ============================================================ */
+.js [data-anim]{opacity:0;will-change:transform,opacity}
+.js [data-anim="fadeUp"]{transform:translateY(2.5rem);transition:opacity .72s var(--ease-out),transform .72s var(--ease-out)}
+.js [data-anim="fade"]{transition:opacity .64s var(--ease-out)}
+.js [data-anim="plate"]{transform:translateY(3.5rem) scale(1.04);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.js [data-anim].in{opacity:1;transform:none}
+
+/* line reveal: each word is its own clip, delayed by its visual line */
+.lw{display:inline-block;overflow:hidden;vertical-align:top;padding:0 0.08em 0.16em;margin:0 -0.08em -0.16em}
+.lw>span{display:inline-block}
+.js [data-lines] .lw>span{transform:translateY(110%);opacity:0;transition:transform 1s var(--ease-out),opacity 1s var(--ease-out)}
+.js [data-lines].in .lw>span{transform:none;opacity:1}
+
+/* word reveal */
+.ww{display:inline-block}
+.js [data-words] .ww{transform:translateY(0.8rem);opacity:0;transition:transform .72s var(--ease-quart),opacity .72s var(--ease-quart)}
+.js [data-words].in .ww{transform:none;opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  .js [data-anim],.js [data-lines] .lw>span,.js [data-words] .ww{opacity:1!important;transform:none!important;transition:none!important}
+  .menu__panel,.menu__link,.menu__bottom,.faq__panel,.faq__plus,.cta .arrow{transition:none!important}
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header{position:fixed;inset-inline:0;top:0;z-index:50;color:#fff;mix-blend-mode:difference}
+.header__inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:1.25rem 1.5rem}
+.header__left{display:none}
+.header__left p:first-child{font-size:0.875rem;letter-spacing:-0.02em}
+.header__left p:last-child{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.16em;color:rgba(255,255,255,0.7)}
+.logo{display:inline-flex;align-items:center;gap:0.75rem;justify-self:start}
+.logo__mark{width:0.625rem;height:0.625rem;border:1px solid currentColor;transform:rotate(45deg);flex:none}
+.logo__word{font-family:var(--serif);font-style:italic;text-transform:lowercase;font-size:1.125rem;letter-spacing:0.04em}
+.header__right{justify-self:end;display:flex;align-items:center;gap:2rem}
+.header__nav{display:none;gap:2rem}
+.header__nav a{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.875rem;text-transform:uppercase;letter-spacing:0.14em}
+.header__nav a::before{content:"";width:1px;height:1px;border-radius:50%;background:#fff;opacity:0;transition:opacity .3s;
+  box-shadow:0 0 0 1px #fff}
+.menu-btn{display:inline-flex;align-items:center;gap:0.75rem}
+.menu-btn__word{display:none;font-size:0.875rem;text-transform:uppercase;letter-spacing:0.16em}
+.menu-btn__icon{display:flex;flex-direction:column;gap:0.375rem}
+.menu-btn__icon i{display:block;height:1px;width:1.5rem;background:#fff}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;min-height:100svh;padding:8rem 1.5rem 4rem}
+.hero__grid{align-items:center}
+.hero h1{max-width:14ch;font-size:3.75rem;line-height:1.04;margin-top:1.5rem}
+.hero .lead{max-width:46ch;margin-top:2.5rem}
+.hero__ctas{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem}
+.hero__facts{display:none;margin-top:3rem;border-top:1px solid var(--line);padding-top:2rem}
+.hero__facts dl{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.hero__facts dd{font-size:0.875rem;color:var(--ink);margin-top:0.25rem}
+.hero__cue{margin-top:3rem;display:flex;align-items:center;gap:0.75rem}
+.hero__cue span{font-size:0.6rem;text-transform:uppercase;letter-spacing:0.3em;color:var(--ink-faint)}
+.hero__cue i{display:block;width:1px;height:2.5rem;background:var(--line-strong)}
+
+/* ============================================================
+   STATEMENT
+   ============================================================ */
+.statement{padding:7rem 1.5rem}
+.statement__inner{max-width:80rem;margin-inline:auto}
+.statement .eyebrow{margin-bottom:3rem}
+.statement__text{font-family:var(--serif);font-size:1.875rem;line-height:1.3;color:var(--ink)}
+.statement__sig{margin-top:3rem;font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--ink-muted)}
+
+/* ============================================================
+   FEATURED WORK
+   ============================================================ */
+.works__grid{margin-top:4rem;display:grid;grid-template-columns:1fr;gap:4rem}
+.work figcaption{border-top:1px dashed var(--line);margin-top:1.5rem;padding-top:1.25rem;display:flex;
+  justify-content:space-between;align-items:baseline;gap:1.5rem}
+.work h3{font-family:var(--sans);font-size:1.25rem;font-weight:500;letter-spacing:0;color:var(--ink)}
+.work figcaption p{font-size:0.875rem;color:var(--ink-muted);margin-top:0.25rem}
+.work__year{font-family:var(--serif);font-size:1rem;color:var(--ink);flex:none}
+.work__desc{margin-top:1rem;max-width:52ch;color:var(--ink-muted);line-height:1.625}
+.parallax{will-change:transform}
+
+/* ============================================================
+   PINNED CTA (dark)
+   ============================================================ */
+.pinned{border-top:1px dashed var(--line);background:#191917;color:var(--on-dark);min-height:100svh;display:flex;
+  align-items:center;padding:6rem 1.5rem}
+.pinned__grid{align-items:center}
+.pinned__copy{max-width:34rem}
+.pinned .eyebrow{margin-bottom:1.5rem}
+.pinned h2{font-size:2.25rem;color:var(--on-dark)}
+.pinned__body{margin-top:2rem;font-size:1.125rem;line-height:1.625;color:var(--on-dark-muted)}
+.pinned__cta{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem}
+.pinned--center .pinned__copy{max-width:40rem;margin-inline:auto;text-align:center}
+.pinned--center .pinned__cta{justify-content:center}
+.figures{border-top:1px dashed var(--line-on-dark)}
+.figures__row{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;padding-block:1.75rem;
+  border-bottom:1px dashed var(--line-on-dark)}
+.figures__num{font-family:var(--serif);font-size:3rem;line-height:1;color:var(--on-dark)}
+.figures__row:first-child .figures__num{color:var(--on-dark-muted)}
+.figures__label{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.18em;color:var(--on-dark-faint);text-align:right}
+.contact-lines{margin-top:2.5rem;display:flex;flex-direction:column;gap:0.5rem;align-items:center}
+.contact-lines a{font-family:var(--serif);font-size:1.5rem;color:var(--on-dark);transition:color .3s}
+.contact-lines span{font-size:0.875rem;color:var(--on-dark-muted)}
+
+/* ============================================================
+   SKILLS (grey cards)
+   ============================================================ */
+.cards{margin-top:4rem;display:grid;grid-template-columns:1fr;gap:2.5rem 3rem}
+.card{border-top:1px dashed var(--line);padding-top:2rem;display:flex;flex-direction:column}
+.card__idx{font-family:var(--serif);font-size:1.5rem;color:var(--ink)}
+.card h3{margin-top:1.5rem;font-family:var(--sans);font-size:1.25rem;font-weight:500;letter-spacing:0;line-height:1.25;color:var(--ink)}
+.card p{margin-top:0.75rem;font-size:1rem;line-height:1.625;color:var(--ink-muted)}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about h2{max-width:20ch;font-size:2.25rem;line-height:1.1;color:var(--ink)}
+.about .eyebrow{margin-bottom:2rem}
+.about__paras{display:flex;flex-direction:column;gap:1.5rem}
+.about__paras p{max-width:52ch;font-size:1rem;line-height:1.625;color:var(--ink-muted)}
+.ledger{margin-top:4rem;border-top:1px dashed var(--line);padding-top:2.5rem;display:grid;
+  grid-template-columns:repeat(2,1fr);gap:1.5rem 2rem}
+.ledger dd{margin-top:0.5rem;font-size:1rem;color:var(--ink)}
+
+/* ============================================================
+   EXPERIENCE (sticky heading + steps)
+   ============================================================ */
+.steps>li{border-top:1px dashed var(--line);padding-block:2.5rem;display:flex;flex-direction:column;gap:1rem}
+.steps__idx{font-family:var(--serif);font-size:4.5rem;line-height:1;color:var(--ink-faint);flex:none}
+.steps h3{font-family:var(--sans);font-size:1.5rem;font-weight:500;letter-spacing:0;line-height:1.25;color:var(--ink)}
+.steps__meta{margin-top:0.5rem;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--ink-faint)}
+.steps p.steps__text{margin-top:1rem;max-width:48ch;font-size:1.125rem;line-height:1.625;color:var(--ink-muted)}
+
+.bullets{margin-top:1rem;display:flex;flex-direction:column;gap:0.75rem;max-width:56ch}
+.bullets li{position:relative;padding-left:1.25rem;line-height:1.625;color:var(--ink-muted)}
+.bullets li::before{content:"";position:absolute;left:0;top:0.8em;width:0.5rem;height:1px;background:var(--ink-muted)}
+.bullets a{color:var(--ink);border-bottom:1px dashed var(--line-strong);overflow-wrap:anywhere}
+.steps .bullets li{font-size:1.125rem}
+.org-note{margin-top:0.75rem;max-width:56ch;font-style:italic;font-size:0.875rem;line-height:1.5;color:var(--ink-muted)}
+
+/* ============================================================
+   BEYOND (text cards grid)
+   ============================================================ */
+.beyond__head{display:flex;flex-direction:column;gap:2.5rem}
+.beyond__head>p{max-width:42ch;font-size:1rem;line-height:1.625;color:var(--ink-muted)}
+.beyond__grid{margin-top:4rem;display:grid;grid-template-columns:1fr;gap:3.5rem 2.5rem}
+.entry{border-top:1px dashed var(--line);padding-top:1.25rem;transition:transform .6s var(--ease-out)}
+.entry__row{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem}
+.entry h3{font-family:var(--sans);font-size:1.25rem;font-weight:500;letter-spacing:0;line-height:1.25;color:var(--ink)}
+.entry__org{font-size:0.875rem;color:var(--ink-muted);margin-top:0.5rem}
+.entry__date{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--ink-faint);margin-top:0.25rem}
+.entry__tag{font-family:var(--serif);font-size:1.25rem;color:var(--ink);flex:none;text-align:right}
+.entry__text{margin-top:1rem;max-width:52ch;line-height:1.625;color:var(--ink-muted)}
+.center-cta{margin-top:4rem;text-align:center}
+
+/* ============================================================
+   COURSES
+   ============================================================ */
+.courses{margin-top:4rem;display:grid;grid-template-columns:1fr;gap:2.5rem}
+.course{border-top:1px dashed var(--line);padding-top:2rem;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.course blockquote{font-family:var(--serif);font-size:1.125rem;line-height:1.5;color:var(--ink)}
+.course figcaption{margin-top:2.5rem}
+.course figcaption p:first-child{font-size:1rem;color:var(--ink)}
+.course figcaption p:last-child{font-size:0.875rem;color:var(--ink-muted);margin-top:0.25rem}
+
+/* ============================================================
+   HONORS
+   ============================================================ */
+.honors .section-heading{margin-bottom:4rem}
+.honors__list{display:grid;grid-template-columns:1fr;column-gap:2rem}
+.honors__list li{border-top:1px dashed var(--line);padding-block:1.5rem;display:flex;align-items:baseline;gap:1.25rem}
+.honors__idx{font-family:var(--serif);font-size:0.875rem;color:var(--ink-muted);flex:none}
+.honors__detail{font-size:1rem;color:var(--ink-muted);line-height:1.5}
+.honors__detail b{font-weight:500;color:var(--ink)}
+.honors__date{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--ink-faint);margin-top:0.375rem}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq__row{border-top:1px dashed var(--line)}
+.faq__row h3{font-family:var(--sans);letter-spacing:0}
+.faq__btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:2rem;padding-block:2rem;text-align:left}
+.faq__q{font-size:1.25rem;font-weight:500;line-height:1.25;color:var(--ink)}
+.faq__plus{font-size:1.5rem;line-height:1;color:var(--ink);transition:transform .45s var(--ease-out);flex:none}
+.faq__btn[aria-expanded="true"] .faq__plus{transform:rotate(45deg)}
+.faq__panel{height:0;opacity:0;overflow:hidden;transition:height .55s var(--ease-out),opacity .55s var(--ease-out)}
+.faq__content{padding-bottom:2.5rem}
+.faq__content p{max-width:60ch;font-size:1.125rem;line-height:1.625;color:var(--ink-muted)}
+.faq__content a{color:var(--ink);border-bottom:1px dashed var(--line-strong)}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{background:#191917;color:#fff;padding:6rem 1.5rem 3rem}
+.footer__grid{display:grid;grid-template-columns:1fr;gap:4rem}
+.footer__tag{margin-top:1.5rem;max-width:28ch;font-family:var(--serif);font-style:italic;font-size:1.5rem;line-height:1.3;color:var(--on-dark-muted)}
+.footer__contact{margin-top:2rem;display:flex;flex-direction:column;gap:0.75rem;align-items:flex-start}
+.footer__contact a{font-size:0.875rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--on-dark);transition:color .3s}
+.footer__col>p{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.18em;color:var(--on-dark-faint)}
+.footer__col ul{margin-top:1.5rem;display:flex;flex-direction:column;gap:0.75rem}
+.footer__col a{font-size:1rem;color:var(--on-dark-muted);transition:color .3s;overflow-wrap:anywhere}
+.footer__word{margin-top:6rem;overflow:hidden;text-align:center}
+.footer__word span{display:block;font-size:18vw;font-weight:900;text-transform:uppercase;line-height:0.8;
+  letter-spacing:-0.04em;color:rgba(255,255,255,0.1)}
+.footer__legal{margin-top:3rem;border-top:1px dashed var(--line-on-dark);padding-top:2rem;display:flex;flex-direction:column;
+  gap:1rem;justify-content:space-between;font-size:0.875rem;color:var(--on-dark-faint)}
+.footer__legal ul{display:flex;gap:1.5rem}
+.footer__legal a{transition:color .3s}
+
+/* ============================================================
+   MODAL MENU
+   ============================================================ */
+.menu{position:fixed;inset:0;z-index:60;color:#fff;visibility:hidden;pointer-events:none;transition:visibility 0s linear .45s}
+.menu.open{visibility:visible;pointer-events:auto;transition-delay:0s}
+.menu__panel{position:absolute;inset:0;background:#191917;transform-origin:top;transform:scaleY(0);transition:transform .4s var(--ease-out)}
+.menu.open .menu__panel{transform:scaleY(1);transition-duration:.6s}
+.menu__content{position:relative;height:100%;display:flex;flex-direction:column;padding:1.5rem 1.5rem 2.5rem;
+  opacity:0;transition:opacity .2s}
+.menu.open .menu__content{opacity:1}
+.menu__top{display:flex;justify-content:space-between;align-items:center}
+.menu__top>span{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.28em;color:var(--on-dark-faint)}
+.menu__close{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.18em;transition:color .3s}
+.menu__nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:0.5rem}
+.menu__link{display:flex;align-items:baseline;gap:1.25rem;opacity:0;transform:translateY(1.5rem);
+  transition:opacity .25s,transform .25s}
+.menu.open .menu__link{opacity:1;transform:none;transition:opacity .75s var(--ease-out),transform .75s var(--ease-out);
+  transition-delay:calc(180ms + var(--i) * 70ms)}
+.menu__link small{width:2rem;font-size:0.875rem;color:var(--on-dark-muted);font-family:var(--sans)}
+.menu__link b{font-family:var(--serif);font-weight:400;font-size:3rem;line-height:1.12;letter-spacing:-0.01em}
+.menu__bottom{border-top:1px dashed var(--line-on-dark);padding-top:2rem;display:flex;flex-direction:column;gap:1.5rem;
+  justify-content:space-between;opacity:0;transition:opacity .2s}
+.menu.open .menu__bottom{opacity:1;transition:opacity .7s var(--ease-out) .6s}
+.menu__bottom-left{display:flex;flex-direction:column;gap:0.25rem;align-items:flex-start}
+.menu__bottom-left a{font-size:1.125rem}
+.menu__bottom-left span{font-size:0.875rem;color:var(--on-dark-muted)}
+.menu__social{display:flex;flex-wrap:wrap;gap:1.5rem}
+.menu__social a{font-size:0.875rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--on-dark-muted);transition:color .3s}
+
+/* ============================================================
+   BREAKPOINTS — sm 640 / md 768 / lg 1024
+   ============================================================ */
+@media (min-width:640px){
+  .menu-btn__word{display:inline}
+  .hero h1{font-size:4.5rem}
+  .statement__text{font-size:2.25rem}
+  .section-heading h2,.pinned h2,.about h2{font-size:3rem}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .ledger{grid-template-columns:repeat(4,1fr)}
+  .steps>li{flex-direction:row;gap:3rem;padding-block:3rem}
+  .steps__idx{font-size:6rem}
+  .steps__body{padding-top:0.75rem}
+  .beyond__grid{grid-template-columns:repeat(2,1fr)}
+  .honors__list{grid-template-columns:repeat(2,1fr)}
+  .footer__legal{flex-direction:row}
+  .menu__link b{font-size:3.75rem}
+  .menu__bottom{flex-direction:row;align-items:flex-end}
+}
+@media (min-width:768px){
+  .courses{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:1024px){
+  .section{padding:8rem 3rem}
+  .grid12{grid-template-columns:repeat(12,1fr);gap:2rem}
+  .col-4{grid-column:span 4}.col-5{grid-column:span 5}.col-6{grid-column:span 6}.col-7{grid-column:span 7}.col-8{grid-column:span 8}
+  .start-7{grid-column:7 / span 6}.start-8{grid-column:8 / span 5}
+  .header__inner{grid-template-columns:repeat(3,1fr);padding:1.25rem 3rem}
+  .header__left{display:block}
+  .logo{justify-self:center}
+  .footer .logo{justify-self:start}
+  .header__nav{display:flex}
+  .hero{padding:10rem 3rem 4rem}
+  .hero h1{font-size:6rem}
+  .hero__facts{display:block}
+  .hero__cue{display:none}
+  .statement{padding:10rem 3rem}
+  .statement__text{font-size:3rem;line-height:1.25}
+  .section-heading h2{font-size:4.5rem}
+  .pinned{padding-inline:3rem}
+  .pinned h2,.about h2{font-size:3.75rem}
+  .figures__num{font-size:4.5rem}
+  .works__grid{margin-top:6rem;grid-template-columns:repeat(12,1fr);gap:0 2rem}
+  .work{grid-column:1 / span 7}
+  .work:nth-child(even){grid-column:6 / span 7;margin-top:6rem}
+  .work:nth-child(odd):not(:first-child){margin-top:6rem}
+  .cards{grid-template-columns:repeat(4,1fr)}
+  .sticky{position:sticky;top:8rem}
+  .steps h3{font-size:1.875rem}
+  .beyond__head{flex-direction:row;align-items:flex-end;justify-content:space-between}
+  .courses{grid-template-columns:repeat(4,1fr)}
+  .course blockquote{font-size:1.25rem}
+  .honors__list{grid-template-columns:repeat(3,1fr)}
+  .faq__q{font-size:1.5rem}
+  .footer{padding-inline:3rem}
+  .footer__grid{grid-template-columns:repeat(12,1fr);gap:3rem}
+  .footer__brand{grid-column:span 5}
+  .footer__col--2{grid-column:span 2}
+  .footer__col--3{grid-column:span 3}
+  .menu__content{padding-inline:3rem}
+  .menu__link b{font-size:4.5rem}
+}
+
+/* Hover springs — pointer devices only */
+@media (hover:hover) and (min-width:769px){
+  .cta:hover .arrow{transform:translateX(0.4rem)}
+  .cta--solid:hover{background:rgba(25,25,23,0.9)}
+  .cta--dark:hover{background:rgba(255,255,255,0.9)}
+  .cta--ghost:hover{background:#191917;color:#fff}
+  .cta--dark-ghost:hover{background:#fff;color:#191917}
+  .header__nav a:hover::before{opacity:1}
+  .entry:hover{transform:translateY(-0.75rem)}
+  .menu__link:hover b{font-style:italic}
+  .menu__close:hover,.contact-lines a:hover,.footer__contact a:hover{color:var(--on-dark-muted)}
+  .footer__col a:hover,.menu__social a:hover{color:var(--on-dark)}
+  .footer__legal a:hover{color:var(--on-dark-muted)}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- ============================================================
+     HEADER (fixed, mix-blend-difference)
+     ============================================================ -->
+<header class="header">
+  <div class="header__inner">
+    <div class="header__left">
+      <p>Student · Robotics &amp; AI</p>
+      <p>Robotics · Code · Research</p>
+    </div>
+    <a class="logo" href="#top" aria-label="Arnav Jagetiya — back to top">
+      <span class="logo__mark"></span><span class="logo__word">arnav jagetiya</span>
+    </a>
+    <div class="header__right">
+      <nav class="header__nav" aria-label="Primary">
+        <a href="#works">Work</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+      </nav>
+      <button class="menu-btn" type="button" id="menuOpen" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" aria-label="Open menu">
+        <span class="menu-btn__word">Menu</span>
+        <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="container grid12 hero__grid">
+    <div class="col-6">
+      <span class="eyebrow" data-anim="fade">Student · Robotics, code &amp; AI research</span>
+      <h1 data-lines data-stagger="140">Robots, code and <span class="accent">curious</span> questions.</h1>
+      <p class="lead" data-words data-stagger="18" data-delay="500">Arnav Jagetiya is an IB Diploma student at Dhirubhai Ambani International School, Mumbai. He programs competition robots, researches accent bias in speech recognition, and builds things for the web.</p>
+      <div class="hero__ctas" data-anim="fadeUp" data-delay="800">
+        <a class="cta cta--solid" href="#works">View the work <span class="arrow">→</span></a>
+        <a class="cta cta--ghost" href="#contact">Get in touch <span class="arrow">→</span></a>
+      </div>
+      <div class="hero__facts" data-anim="fade" data-delay="1000">
+        <dl>
+          <div><dt class="meta-label">Based</dt><dd>Mumbai, India</dd></div>
+          <div><dt class="meta-label">Studying</dt><dd>International Baccalaureate Diploma Programme, 2025-2027</dd></div>
+          <div><dt class="meta-label">Focus</dt><dd>Robotics, AI, web</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="start-7">
+      <!-- PHOTO 1 of 4 — portrait (3:4).
+           To add your photo, replace the .ph block with:
+           <img src="your-portrait.jpg" alt="Arnav Jagetiya — portrait"> -->
+      <div class="plate plate--3x4" data-anim="plate" data-delay="200">
+        <div class="ph" role="img" aria-label="Portrait photo placeholder">
+          <span class="ph__mark"></span>
+          <span class="ph__label">Portrait photo</span>
+          <span class="ph__hint">Placeholder · 3 : 4</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__cue" data-anim="fade" data-delay="1400">
+      <span>Scroll to enter</span><i></i>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATEMENT
+     ============================================================ -->
+<section class="section statement rule-dashed">
+  <div class="statement__inner">
+    <span class="eyebrow" data-anim="fade">The approach</span>
+    <p class="statement__text" data-words data-stagger="30">I like problems you can build, test and measure — a six-legged robot that has to walk beneath rubble, a swerve drive that has to hold its line, a speech model that should hear every accent equally. I start with a question, write the code, and let the results decide.</p>
+    <p class="statement__sig" data-anim="fadeUp" data-delay="400">— A.J.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURED WORK
+     ============================================================ -->
+<section class="section rule-dashed anchor" id="works">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow" data-anim="fade">Selected work</span>
+      <h2 data-lines>Built to be <span class="accent">tested,</span> not just imagined.</h2>
+    </div>
+    <div class="works__grid">
+
+      <article class="work">
+        <figure data-anim="plate">
+          <!-- PHOTO 2 of 4 — FRC robot (3:2). Replace .ph with <img src="..." alt="FRC competition robot — Team Elev8"> -->
+          <div class="parallax"><div class="plate plate--3x2">
+            <div class="ph" role="img" aria-label="Project photo placeholder">
+              <span class="ph__mark"></span><span class="ph__label">FRC robot photo</span><span class="ph__hint">Placeholder · 3 : 2</span>
+            </div>
+          </div></div>
+          <figcaption>
+            <div>
+              <h3>FRC Competition Robot — Team Elev8</h3>
+              <p>Hub, shooter &amp; swerve drive programming</p>
+            </div>
+            <span class="work__year">2026</span>
+          </figcaption>
+        </figure>
+        <p class="work__desc" data-anim="fadeUp">Qualified for the FIRST Robotics World Championship in Houston as part of a 30-member robotics team comprising 14 programming and 16 CAD team members. Programmed the hub, shooter and swerve drive mechanisms for a robot designed to shoot balls into a hub.</p>
+      </article>
+
+      <article class="work">
+        <figure data-anim="plate">
+          <!-- PHOTO 3 of 4 — Hexapod (3:2). Replace .ph with <img src="..." alt="Hexapod — six-legged walking robot"> -->
+          <div class="parallax"><div class="plate plate--3x2">
+            <div class="ph" role="img" aria-label="Project photo placeholder">
+              <span class="ph__mark"></span><span class="ph__label">Hexapod photo</span><span class="ph__hint">Placeholder · 3 : 2</span>
+            </div>
+          </div></div>
+          <figcaption>
+            <div>
+              <h3>Hexapod</h3>
+              <p>Six-legged, camera-equipped walking robot</p>
+            </div>
+            <span class="work__year">2025</span>
+          </figcaption>
+        </figure>
+        <p class="work__desc" data-anim="fadeUp">Established the school's first WRO team and led a four-member team in designing, building and programming Hexapod, a six-legged, camera-equipped walking robot capable of navigating beneath rubble and through narrow gaps for surveillance in areas inaccessible to humans.</p>
+      </article>
+
+      <article class="work">
+        <figure data-anim="plate">
+          <!-- PHOTO 4 of 4 — research / demo site screenshot (3:2). Replace .ph with <img src="..." alt="Accent bias in ASR — research demo"> -->
+          <div class="parallax"><div class="plate plate--3x2">
+            <div class="ph" role="img" aria-label="Project image placeholder">
+              <span class="ph__mark"></span><span class="ph__label">Research demo screenshot</span><span class="ph__hint">Placeholder · 3 : 2</span>
+            </div>
+          </div></div>
+          <figcaption>
+            <div>
+              <h3>Accent Bias in Speech Recognition</h3>
+              <p>Research paper &amp; demonstration website</p>
+            </div>
+            <span class="work__year">2026</span>
+          </figcaption>
+        </figure>
+        <p class="work__desc" data-anim="fadeUp">Conducted independent research on accent bias in Automatic Speech Recognition (ASR), focusing on disparities in recognition accuracy between Indian-accented and American-accented English. Published the research paper in the International Journal of Research in Science and Technology (IJRST).</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PINNED CTA #1 (dark) — research
+     ============================================================ -->
+<section class="pinned">
+  <div class="container grid12 pinned__grid">
+    <div class="col-6 pinned__copy">
+      <span class="eyebrow eyebrow--dark" data-anim="fade">Research</span>
+      <h2 data-lines>Speech models should hear every accent.</h2>
+      <p class="pinned__body" data-words data-stagger="16">Improved the performance of the Whisper-Tiny model for Indian-accented English, reducing the reported error rate from 8.86% to 5.93% (a relative reduction of approximately 33%). Developed a functional website to demonstrate the research and its practical application.</p>
+      <div class="pinned__cta" data-anim="fadeUp" data-delay="300">
+        <a class="cta cta--dark" href="https://unicornlabs-henna.vercel.app/" target="_blank" rel="noreferrer noopener">Visit the project site <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="start-8" data-anim="fadeUp" data-delay="200">
+      <div class="figures">
+        <div class="figures__row"><span class="figures__num">8.86%</span><span class="figures__label">Error rate<br>before</span></div>
+        <div class="figures__row"><span class="figures__num">5.93%</span><span class="figures__label">Error rate<br>after</span></div>
+        <div class="figures__row"><span class="figures__num">≈33%</span><span class="figures__label">Relative<br>reduction</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TECHNICAL SKILLS (grey)
+     ============================================================ -->
+<section class="section section--grey rule-dashed">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow" data-anim="fade">Technical skills</span>
+      <h2 data-lines>Four fields I work across.</h2>
+    </div>
+    <div class="cards">
+      <article class="card" data-anim="fadeUp" data-delay="0">
+        <span class="card__idx">01</span>
+        <h3>Robotics &amp; Engineering</h3>
+        <p>Robotics programming, prototyping, testing and debugging</p>
+      </article>
+      <article class="card" data-anim="fadeUp" data-delay="90">
+        <span class="card__idx">02</span>
+        <h3>Programming &amp; Web Development</h3>
+        <p>Python, HTML, CSS, responsive web design, API fundamentals</p>
+      </article>
+      <article class="card" data-anim="fadeUp" data-delay="180">
+        <span class="card__idx">03</span>
+        <h3>Artificial Intelligence &amp; Machine Learning</h3>
+        <p>Machine learning, deep learning, Automatic Speech Recognition (ASR), natural language processing (NLP)</p>
+      </article>
+      <article class="card" data-anim="fadeUp" data-delay="270">
+        <span class="card__idx">04</span>
+        <h3>Digital Marketing</h3>
+        <p>SEO, website management, AI-assisted content creation</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section class="section about rule-dashed anchor" id="about">
+  <div class="container">
+    <div class="grid12">
+      <div class="col-7">
+        <span class="eyebrow" data-anim="fade">About</span>
+        <h2 data-lines>I learn fastest by building the thing.</h2>
+      </div>
+      <div class="col-5 about__paras">
+        <p data-words data-stagger="10">I'm in the International Baccalaureate Diploma Programme at Dhirubhai Ambani International School, Mumbai, after completing my IGCSEs at JBCN International School Borivali.</p>
+        <p data-words data-stagger="10">Robotics is where it started: I founded my school's first World Robot Olympiad team and led it as captain and programming lead, then joined Team Elev8 to program for the FIRST Robotics Competition.</p>
+        <p data-words data-stagger="10">Alongside that I research machine learning for speech, compete in mathematics, physics and economics, tutor Grade 8 students in maths, debate at Model United Nations, and play guitar.</p>
+      </div>
+    </div>
+    <dl class="ledger" data-anim="fadeUp">
+      <div><dt class="meta-label">Education · 2025-2027</dt><dd>Dhirubhai Ambani International School, Mumbai, India — International Baccalaureate Diploma Programme, Grades 11-12</dd></div>
+      <div><dt class="meta-label">Education · 2023-2025</dt><dd>JBCN International School Borivali, Mumbai, India — International General Certificate of Secondary Education, Grades 9-10</dd></div>
+      <div><dt class="meta-label">Mobile No.</dt><dd><a href="tel:+919136911977">+91 91369 11977</a></dd></div>
+      <div><dt class="meta-label">Email ID</dt><dd><a href="mailto:jagetiya.arnav2009@gmail.com" style="overflow-wrap:anywhere">jagetiya.arnav2009@gmail.com</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================================================
+     EXPERIENCE (sticky heading)
+     ============================================================ -->
+<section class="section rule-dashed anchor" id="experience">
+  <div class="container grid12">
+    <div class="col-5">
+      <div class="sticky section-heading">
+        <span class="eyebrow" data-anim="fade">Experience</span>
+        <h2 data-lines>From the pit to the published paper.</h2>
+      </div>
+    </div>
+    <ol class="col-7 steps">
+      <li data-anim="fadeUp">
+        <span class="steps__idx">01</span>
+        <div class="steps__body">
+          <h3>Programming Team Member &amp; Scouting Captain</h3>
+          <p class="steps__meta">FIRST Robotics Competition (FRC), Team Elev8, DAIS · September 2025 – May 2026</p>
+          
+          <ul class="bullets"><li>Qualified for the FIRST Robotics World Championship in Houston as part of a 30-member robotics team comprising 14 programming and 16 CAD team members.</li><li>Programmed the hub, shooter and swerve drive mechanisms for a robot designed to shoot balls into a hub.</li><li>Led an 8–10-member scouting team selected from the existing robotics team during the competition; coordinated data collection and analysis of competing robots, liaised with mentors and other team captains, and facilitated strategic alliance formation.</li></ul>
+        </div>
+      </li>
+      <li data-anim="fadeUp">
+        <span class="steps__idx">02</span>
+        <div class="steps__body">
+          <h3>Founder, Team Captain &amp; Programming Lead</h3>
+          <p class="steps__meta">World Robot Olympiad (WRO) &amp; Young Creators League (YCL), Plaksha University · September 2024 - January 2025</p>
+          
+          <ul class="bullets"><li>Established the school's first WRO team and led a four-member team in designing, building and programming Hexapod, a six-legged, camera-equipped walking robot capable of navigating beneath rubble and through narrow gaps for surveillance in areas inaccessible to humans.</li><li>Developed the robot in alignment with the WRO 2025 theme, <i>Earth Allies</i>, and qualified for the Regional Round.</li><li>Won a Gold Medal and a cash prize of INR 5,000 (~USD 54) at the Young Creators League 2025, Plaksha University; received a Certificate of Recognition at the Grand Exhibition.</li></ul>
+        </div>
+      </li>
+      <li data-anim="fadeUp">
+        <span class="steps__idx">03</span>
+        <div class="steps__body">
+          <h3>Independent Researcher &amp; Author</h3>
+          <p class="steps__meta">Accent Bias in Automatic Speech Recognition (ASR) · August 2026 – December 2026</p>
+          
+          <ul class="bullets"><li>Conducted independent research on accent bias in Automatic Speech Recognition (ASR), focusing on disparities in recognition accuracy between Indian-accented and American-accented English.</li><li>Improved the performance of the Whisper-Tiny model for Indian-accented English, reducing the reported error rate from 8.86% to 5.93% (a relative reduction of approximately 33%).</li><li>Published the research paper in the International Journal of Research in Science and Technology (IJRST).</li><li>Developed a functional website to demonstrate the research and its practical application. Project Website: <a href="https://unicornlabs-henna.vercel.app/" target="_blank" rel="noreferrer noopener">https://unicornlabs-henna.vercel.app/</a></li></ul>
+        </div>
+      </li>
+      <li data-anim="fadeUp">
+        <span class="steps__idx">04</span>
+        <div class="steps__body">
+          <h3>Research &amp; Project Participant</h3>
+          <p class="steps__meta">KRUU – AI and the Future of Work · September 2023 - September 2024</p>
+          
+          <ul class="bullets"><li>Collaborated on a research-based team project exploring artificial intelligence and its implications for the future of work through KRUU's professor-guided program.</li><li>Earned the Eminence Class certification, awarded to top-performing projects within the program, and received a letter of recommendation from the project mentor, Anil Srinivasan, CEO, KRUU.</li><li>Completed two additional projects between 2023 and 2024.</li></ul>
+        </div>
+      </li>
+      <li data-anim="fadeUp">
+        <span class="steps__idx">05</span>
+        <div class="steps__body">
+          <h3>Finance Intern, Loan Against Securities Department</h3>
+          <p class="steps__meta">Anand Rathi Global Finance Limited · June 2026 – July 2026</p>
+          <p class="org-note">A non-banking financial company (NBFC) specializing in lending and financing solutions, including loans against securities and structured finance.</p>
+          <ul class="bullets"><li>Gained practical exposure to securities-backed lending operations, developing an understanding of CIBIL scores, credit assessment and margin requirements.</li><li>Assisted with financial documentation and worked on Initial Public Offering (IPO) forms.</li></ul>
+        </div>
+      </li>
+      <li data-anim="fadeUp">
+        <span class="steps__idx">06</span>
+        <div class="steps__body">
+          <h3>Marketing Intern, Port Services &amp; Supply Chain</h3>
+          <p class="steps__meta">Transworld Group, Navi Mumbai · May 2025 – June 2025</p>
+          <p class="org-note">A global shipping and logistics company operating 25+ vessels and employing over 1,000 professionals</p>
+          <ul class="bullets"><li>Created a launch video that was showcased at a company conference attended by 150+ employees.</li><li>Introduced AI-powered drawing, design, and image-generation tools to an 8-member marketing team, helping 7 colleagues become familiar with these technologies.</li><li>Contributed to marketing content creation, market research, Search Engine Optimization (SEO), and website management to support the company's promotional initiatives.</li></ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================
+     BEYOND THE LAB — community, speaking, music
+     ============================================================ -->
+<section class="section rule-dashed anchor" id="beyond">
+  <div class="container">
+    <div class="beyond__head">
+      <div class="section-heading">
+        <span class="eyebrow" data-anim="fade">Beyond the lab</span>
+        <h2 data-lines>Service, speaking and six strings.</h2>
+      </div>
+      <p data-anim="fade">Community service initiatives, public speaking and music.</p>
+    </div>
+    <div class="beyond__grid">
+      <article class="entry" data-anim="fadeUp" data-delay="0">
+        <div class="entry__row">
+          <div><h3>Volunteer Mathematics Tutor</h3><p class="entry__org">Angel Xpress Foundation</p><p class="entry__date">September 2025 – Present</p></div>
+          <span class="entry__tag">Community service</span>
+        </div>
+        <ul class="bullets"><li>Volunteered as a mathematics tutor for underserved Grade 8 students. Supported ~10 students in understanding mathematical concepts and strengthening their academic foundations.</li></ul>
+      </article>
+      <article class="entry" data-anim="fadeUp" data-delay="90">
+        <div class="entry__row">
+          <div><h3>Organizer &amp; Volunteer</h3><p class="entry__org">Mission Green Mumbai</p><p class="entry__date">June 2025 – August 2026</p></div>
+          <span class="entry__tag">Community service</span>
+        </div>
+        <ul class="bullets"><li>Initiated a community tree plantation drive by recruiting 15 volunteers from the local community and residential society.</li><li>Collaborated with Mission Green Mumbai to plant 100+ trees and participated in environmental awareness initiatives at school to encourage sustainable practices among students.</li></ul>
+      </article>
+      <article class="entry" data-anim="fadeUp" data-delay="0">
+        <div class="entry__row">
+          <div><h3>Volunteer</h3><p class="entry__org">Beach Warriors, Mumbai</p><p class="entry__date">June 2025 – August 2026</p></div>
+          <span class="entry__tag">Community service</span>
+        </div>
+        <ul class="bullets"><li>Participated in 4 beach clean-up drives alongside family, friends, and groups of 15–20 volunteers; supported efforts to reduce coastal pollution, protect marine life, and promote responsible waste disposal.</li><li>Contributed to the collective removal of 300+ kg of waste, with over 75 kg collected during each visit.</li></ul>
+      </article>
+      <article class="entry" data-anim="fadeUp" data-delay="90">
+        <div class="entry__row">
+          <div><h3>Delegate</h3><p class="entry__org">Model United Nations (MUN)</p><p class="entry__date">August 2023 – Present</p></div>
+          <span class="entry__tag">Public speaking</span>
+        </div>
+        <ul class="bullets"><li>Actively participated in Model United Nations conferences since Grade 8, including IIMUN, DAIMUN and JBCNMUN.</li><li>Won the Best Delegate Award in the Mythological Crisis Committee at the IIMUN Championship Conference 2024, held at Aamby Valley City.</li><li>Developed research, public speaking, diplomatic negotiation and critical thinking skills through committee discussions and debates.</li></ul>
+      </article>
+      <article class="entry" data-anim="fadeUp" data-delay="0">
+        <div class="entry__row">
+          <div><h3>Public Speaking</h3><p class="entry__org">London Academy of Music &amp; Dramatic Art (LAMDA)</p><p class="entry__date">April 2024 - June 2025</p></div>
+          <span class="entry__tag">Public speaking</span>
+        </div>
+        <ul class="bullets"><li>Earned the LAMDA Level 3 Certificate in Communication, Speaking in Public, Grade 8.</li><li>Awarded a Gold Medal with Distinction, demonstrating proficiency in public speaking and oral communication.</li></ul>
+      </article>
+      <article class="entry" data-anim="fadeUp" data-delay="90">
+        <div class="entry__row">
+          <div><h3>Guitarist</h3><p class="entry__org">Trinity College London Rock &amp; Pop Examinations &amp; School Performances</p><p class="entry__date">January 2022 – Present</p></div>
+          <span class="entry__tag">Music</span>
+        </div>
+        <ul class="bullets"><li>Achieved Distinction with a score of 97/100 in the Trinity College London Grade 1 Rock &amp; Pop Guitar examination.</li><li>Performed as a guitarist at 10+ school events.</li><li>Developed instrumental proficiency and live performance skills through regular practice and participation in school events.</li></ul>
+      </article>
+    </div>
+    <div class="center-cta" data-anim="fadeUp">
+      <a class="cta cta--solid" href="#contact">Get in touch <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PINNED CTA #2 (dark, centered) — contact
+     ============================================================ -->
+<section class="pinned pinned--center anchor" id="contact">
+  <div class="container">
+    <div class="pinned__copy">
+      <span class="eyebrow eyebrow--dark" data-anim="fade">Contact</span>
+      <h2 data-lines>Start with a single conversation.</h2>
+      <p class="pinned__body" data-words data-stagger="16">A robotics question, a research collaboration, or simply curious about the work — write or call. You'll get a real reply.</p>
+      <div class="contact-lines" data-anim="fadeUp" data-delay="200">
+        <a href="mailto:jagetiya.arnav2009@gmail.com">jagetiya.arnav2009@gmail.com</a>
+        <a href="tel:+919136911977">+91 91369 11977</a>
+        <span>Mumbai, India</span>
+      </div>
+      <div class="pinned__cta" data-anim="fadeUp" data-delay="300">
+        <a class="cta cta--dark" href="mailto:jagetiya.arnav2009@gmail.com">Write an email <span class="arrow">→</span></a>
+        <a class="cta cta--dark-ghost" href="tel:+919136911977">Call <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     COURSES & WORKSHOPS
+     ============================================================ -->
+<section class="section rule-dashed">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow" data-anim="fade">Courses &amp; workshops</span>
+      <h2 data-lines>Still learning, on purpose.</h2>
+    </div>
+    <div class="courses">
+      <figure class="course" data-anim="fadeUp" data-delay="0">
+        <blockquote>Studied practical applications of deep learning, neural networks and machine learning models, developing an understanding of AI model training and evaluation.</blockquote>
+        <figcaption><p>Practical Deep Learning for Coders</p><p>fast.ai · September 2025 - Present</p></figcaption>
+      </figure>
+      <figure class="course" data-anim="fadeUp" data-delay="110">
+        <blockquote>Developed skills in HTML, CSS and responsive web development, focusing on creating accessible and adaptable web interfaces.</blockquote>
+        <figcaption><p>Responsive Web Design</p><p>freeCodeCamp · July 2026</p></figcaption>
+      </figure>
+      <figure class="course" data-anim="fadeUp" data-delay="220">
+        <blockquote>Developed an understanding of API fundamentals, HTTP requests and responses, and API testing using Postman.</blockquote>
+        <figcaption><p>API Fundamentals Student Expert</p><p>Postman · July 2026</p></figcaption>
+      </figure>
+      <figure class="course" data-anim="fadeUp" data-delay="330">
+        <blockquote>Explored fundamental AI concepts, including search algorithms, knowledge representation, machine learning, neural networks and natural language processing through Python-based coursework.</blockquote>
+        <figcaption><p>CS50's Introduction to Artificial Intelligence with Python</p><p>Harvard University, edX · July 2025</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HONORS & AWARDS (grey)
+     ============================================================ -->
+<section class="section section--grey rule-dashed honors anchor" id="honors">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow" data-anim="fade">Honors &amp; awards</span>
+      <h2 data-lines>Recognised along the way.</h2>
+    </div>
+    <ul class="honors__list">
+      <li data-anim="fadeUp" data-delay="0"><span class="honors__idx">01</span><div><p class="honors__detail">Received the <b>Academic Excellence Award</b> for achieving 40/42 in both terms of IBDP Year 1</p><p class="honors__date">August 2026</p></div></li>
+      <li data-anim="fadeUp" data-delay="80"><span class="honors__idx">02</span><div><p class="honors__detail">Secured the <b>Silver Team Award, Individual Silver Award</b> and Higher Distinction at the World Economics Cup</p><p class="honors__date">April &amp; July 2026</p></div></li>
+      <li data-anim="fadeUp" data-delay="160"><span class="honors__idx">03</span><div><p class="honors__detail"><b>Qualified for the FIRST Robotics World Championship</b> in Houston, Texas, as a member of Team Elev8</p><p class="honors__date">March 2026</p></div></li>
+      <li data-anim="fadeUp" data-delay="0"><span class="honors__idx">04</span><div><p class="honors__detail">Earned the <b>Asian Bronze Award</b> in the PhysicsBowl competition</p><p class="honors__date">February 2026</p></div></li>
+      <li data-anim="fadeUp" data-delay="80"><span class="honors__idx">05</span><div><p class="honors__detail">Received the <b>Outstanding Achievement Award</b> in the American Mathematics Competition (AMC)</p><p class="honors__date">November 2025</p></div></li>
+      <li data-anim="fadeUp" data-delay="160"><span class="honors__idx">06</span><div><p class="honors__detail">Ranked in the <b>top 10% in the Indian Olympiad Qualifier in Mathematics (IOQM)</b>; qualified for the Regional Mathematical Olympiad (RMO)</p><p class="honors__date">September 2025</p></div></li>
+      <li data-anim="fadeUp" data-delay="0"><span class="honors__idx">07</span><div><p class="honors__detail">Received the <b>Tutor Award</b> for maintaining 90%+ attendance, demonstrating punctuality, discipline and responsible classroom conduct, and supporting classmates and teachers</p><p class="honors__date">August 2025</p></div></li>
+      <li data-anim="fadeUp" data-delay="80"><span class="honors__idx">08</span><div><p class="honors__detail">Achieved <b>Distinction</b> with a score of 97/100 in the Trinity College London Grade 1 Rock &amp; Pop Guitar examination</p><p class="honors__date">August 2025</p></div></li>
+      <li data-anim="fadeUp" data-delay="160"><span class="honors__idx">09</span><div><p class="honors__detail">Received the <b>AP Scholar Award</b>, granted to students scoring 3 or higher on at least 3 AP exams; achieved 5/5 in AP Calculus AB, Computer Science A and Computer Science Principles</p><p class="honors__date">May 2025</p></div></li>
+      <li data-anim="fadeUp" data-delay="0"><span class="honors__idx">10</span><div><p class="honors__detail">Won a <b>Gold Medal</b> and a cash prize of INR 5,000 (~USD 54) at the Young Creators League, Plaksha University; received a Certificate of Recognition at the Grand Exhibition for the Hexapod robotics project</p><p class="honors__date">February 2025</p></div></li>
+      <li data-anim="fadeUp" data-delay="80"><span class="honors__idx">11</span><div><p class="honors__detail">Achieved <b>a Good Grade</b> in both Goethe-Zertifikat A1 (Fit in Deutsch 1) and Goethe-Zertifikat A2 German language examinations</p><p class="honors__date">September 2024</p></div></li>
+      <li data-anim="fadeUp" data-delay="160"><span class="honors__idx">12</span><div><p class="honors__detail"><b>Qualified for the Regional Round</b> of the World Robot Olympiad (WRO), competing under the 2025 theme, <i>Earth Allies</i></p><p class="honors__date">August 2024</p></div></li>
+      <li data-anim="fadeUp" data-delay="0"><span class="honors__idx">13</span><div><p class="honors__detail">Won the <b>Best Delegate Award</b> in the Mythological Crisis Committee at the IIMUN Championship Conference, Aamby Valley City</p><p class="honors__date">August 2024</p></div></li>
+      <li data-anim="fadeUp" data-delay="80"><span class="honors__idx">14</span><div><p class="honors__detail">Earned the <b>LAMDA Level 3 Certificate in Communication,</b> Speaking in Public (Grade 8); awarded a Gold Medal with Distinction</p><p class="honors__date">June 2024</p></div></li>
+      <li data-anim="fadeUp" data-delay="160"><span class="honors__idx">15</span><div><p class="honors__detail"><b>Earned the KRUU Eminence Class certification,</b> awarded to top-performing projects, for a research-based team project on <i>AI and the Future of Work</i></p><p class="honors__date">September 2023</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ (accordion)
+     ============================================================ -->
+<section class="section rule-dashed">
+  <div class="container grid12">
+    <div class="col-4 section-heading">
+      <span class="eyebrow" data-anim="fade">Questions</span>
+      <h2 data-lines>The short answers.</h2>
+    </div>
+    <div class="col-8 faq">
+      <div class="faq__row" data-anim="fade" data-delay="0">
+        <h3><button class="faq__btn" type="button" id="faq-b1" aria-expanded="false" aria-controls="faq-p1"><span class="faq__q">What did the speech recognition research find?</span><span class="faq__plus" aria-hidden="true">+</span></button></h3>
+        <div class="faq__panel" id="faq-p1" role="region" aria-labelledby="faq-b1" hidden><div class="faq__content"><p>Conducted independent research on accent bias in Automatic Speech Recognition (ASR), focusing on disparities in recognition accuracy between Indian-accented and American-accented English. Improved the performance of the Whisper-Tiny model for Indian-accented English, reducing the reported error rate from 8.86% to 5.93% (a relative reduction of approximately 33%). Published the research paper in the International Journal of Research in Science and Technology (IJRST). Project Website: <a href="https://unicornlabs-henna.vercel.app/" target="_blank" rel="noreferrer noopener">https://unicornlabs-henna.vercel.app/</a></p></div></div>
+      </div>
+      <div class="faq__row" data-anim="fade" data-delay="80">
+        <h3><button class="faq__btn" type="button" id="faq-b2" aria-expanded="false" aria-controls="faq-p2"><span class="faq__q">What is Hexapod?</span><span class="faq__plus" aria-hidden="true">+</span></button></h3>
+        <div class="faq__panel" id="faq-p2" role="region" aria-labelledby="faq-b2" hidden><div class="faq__content"><p>Hexapod is a six-legged, camera-equipped walking robot capable of navigating beneath rubble and through narrow gaps for surveillance in areas inaccessible to humans. Developed in alignment with the WRO 2025 theme, <i>Earth Allies</i>. Won a Gold Medal and a cash prize of INR 5,000 (~USD 54) at the Young Creators League 2025, Plaksha University; received a Certificate of Recognition at the Grand Exhibition.</p></div></div>
+      </div>
+      <div class="faq__row" data-anim="fade" data-delay="160">
+        <h3><button class="faq__btn" type="button" id="faq-b3" aria-expanded="false" aria-controls="faq-p3"><span class="faq__q">What did you do on Team Elev8?</span><span class="faq__plus" aria-hidden="true">+</span></button></h3>
+        <div class="faq__panel" id="faq-p3" role="region" aria-labelledby="faq-b3" hidden><div class="faq__content"><p>Programmed the hub, shooter and swerve drive mechanisms for a robot designed to shoot balls into a hub. Led an 8–10-member scouting team selected from the existing robotics team during the competition; coordinated data collection and analysis of competing robots, liaised with mentors and other team captains, and facilitated strategic alliance formation.</p></div></div>
+      </div>
+      <div class="faq__row" data-anim="fade" data-delay="240">
+        <h3><button class="faq__btn" type="button" id="faq-b4" aria-expanded="false" aria-controls="faq-p4"><span class="faq__q">How can I reach you?</span><span class="faq__plus" aria-hidden="true">+</span></button></h3>
+        <div class="faq__panel" id="faq-p4" role="region" aria-labelledby="faq-b4" hidden><div class="faq__content"><p>Mobile No.: <a href="tel:+919136911977">+91 91369 11977</a> · Email ID: <a href="mailto:jagetiya.arnav2009@gmail.com">jagetiya.arnav2009@gmail.com</a></p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER (dark)
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand" data-anim="fadeUp">
+        <a class="logo" href="#top"><span class="logo__mark"></span><span class="logo__word">arnav jagetiya</span></a>
+        <p class="footer__tag">Robots, code and curious questions.</p>
+        <div class="footer__contact">
+          <a href="mailto:jagetiya.arnav2009@gmail.com">jagetiya.arnav2009@gmail.com</a>
+          <a href="tel:+919136911977">+91 91369 11977</a>
+        </div>
+      </div>
+      <div class="footer__col footer__col--2">
+        <p>Explore</p>
+        <ul>
+          <li><a href="#works">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#honors">Honors</a></li>
+        </ul>
+      </div>
+      <div class="footer__col footer__col--2">
+        <p>Contact</p>
+        <ul>
+          <li><a href="mailto:jagetiya.arnav2009@gmail.com">Email</a></li>
+          <li><a href="tel:+919136911977">Phone</a></li>
+          <li><a href="#contact">Get in touch</a></li>
+        </ul>
+      </div>
+      <div class="footer__col footer__col--3">
+        <p>Elsewhere</p>
+        <ul>
+          <!-- TODO: the resume lists LinkedIn with no URL — paste your profile link into href below. -->
+          <li><a href="#contact" data-todo="linkedin-url">LinkedIn</a></li>
+          <li><a href="https://unicornlabs-henna.vercel.app/" target="_blank" rel="noreferrer noopener">ASR research site</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__word" aria-hidden="true" data-anim="fadeUp"><span>Arnav</span></div>
+    <div class="footer__legal">
+      <p>© 2026 Arnav Jagetiya. All rights reserved.</p>
+      <ul>
+        <li>Mumbai, India</li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     MODAL MENU
+     ============================================================ -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="menu__panel"></div>
+  <div class="menu__content">
+    <div class="menu__top">
+      <span>Menu</span>
+      <button class="menu__close" type="button" id="menuClose">Close ✕</button>
+    </div>
+    <nav class="menu__nav" aria-label="Menu">
+      <a class="menu__link" style="--i:0" href="#works"><small>01</small><b>Work</b></a>
+      <a class="menu__link" style="--i:1" href="#about"><small>02</small><b>About</b></a>
+      <a class="menu__link" style="--i:2" href="#experience"><small>03</small><b>Experience</b></a>
+      <a class="menu__link" style="--i:3" href="#honors"><small>04</small><b>Honors</b></a>
+      <a class="menu__link" style="--i:4" href="#contact"><small>05</small><b>Contact</b></a>
+    </nav>
+    <div class="menu__bottom">
+      <div class="menu__bottom-left">
+        <a href="mailto:jagetiya.arnav2009@gmail.com">jagetiya.arnav2009@gmail.com</a>
+        <a href="tel:+919136911977">+91 91369 11977</a>
+        <span>Mumbai, India</span>
+      </div>
+      <div class="menu__social">
+        <!-- TODO: paste your LinkedIn profile URL into href below. -->
+        <a href="#contact" data-todo="linkedin-url">LinkedIn</a>
+        <a href="https://unicornlabs-henna.vercel.app/" target="_blank" rel="noreferrer noopener">Research site</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+/* ============================================================
+   MOTION + INTERACTION
+   ============================================================ */
+const root = document.documentElement;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+/* ---------- Text engine: split into word spans, keeping inline markup ---------- */
+function splitWords(el, wrap) {
+  const walk = node => {
+    [...node.childNodes].forEach(child => {
+      if (child.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        child.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) frag.appendChild(document.createTextNode(' '));
+          else frag.appendChild(wrap(part));
+        });
+        child.replaceWith(frag);
+      } else if (child.nodeType === 1) walk(child);
+    });
+  };
+  el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+  walk(el);
+}
+const lineWord = t => {
+  const o = document.createElement('span'); o.className = 'lw'; o.setAttribute('aria-hidden', 'true');
+  const i = document.createElement('span'); i.textContent = t; o.appendChild(i); return o;
+};
+const plainWord = t => {
+  const s = document.createElement('span'); s.className = 'ww'; s.setAttribute('aria-hidden', 'true');
+  s.textContent = t; return s;
+};
+// aria-label on a <p> is not reliably announced, so paragraphs keep their words readable.
+$$('[data-lines]').forEach(el => splitWords(el, lineWord));
+$$('[data-words]').forEach(el => {
+  splitWords(el, plainWord);
+  el.removeAttribute('aria-label');
+  $$('.ww', el).forEach(w => w.removeAttribute('aria-hidden'));
+});
+
+/* ---------- Reveal once on enter ---------- */
+function reveal(el) {
+  const base = +(el.dataset.delay || 0);
+  if (el.hasAttribute('data-lines')) {
+    const stagger = +(el.dataset.stagger || 90);
+    let line = -1, lastTop = null;
+    $$('.lw', el).forEach(w => {
+      const top = w.offsetTop;
+      if (lastTop === null || Math.abs(top - lastTop) > 2) { line++; lastTop = top; }
+      w.firstChild.style.transitionDelay = (base + line * stagger) + 'ms';
+    });
+  } else if (el.hasAttribute('data-words')) {
+    const stagger = +(el.dataset.stagger || 16);
+    $$('.ww', el).forEach((w, i) => { w.style.transitionDelay = (base + i * stagger) + 'ms'; });
+  } else {
+    el.style.transitionDelay = base + 'ms';
+  }
+  el.classList.add('in');
+}
+const targets = $$('[data-anim],[data-lines],[data-words]');
+function startReveals() {
+  if (reduced || !('IntersectionObserver' in window)) { targets.forEach(el => el.classList.add('in')); return; }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } });
+  }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+  targets.forEach(el => io.observe(el));
+}
+// Wait for fonts so line measurement is right — but never hang on a slow CDN.
+Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]).then(startReveals);
+
+/* ---------- Lenis smooth scroll (page still works if the CDN is unreachable) ---------- */
+let lenis = null;
+if (!reduced) {
+  import('https://cdn.jsdelivr.net/npm/lenis@1.3.19/+esm').then(({ default: Lenis }) => {
+    lenis = new Lenis({ smoothWheel: true });
+    lenis.on('scroll', () => requestParallax());
+    if (root.classList.contains('menu-open')) lenis.stop();
+    const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }).catch(() => { lenis = null; });
+}
+
+/* ---------- Featured-work parallax (scroll-scrub, +2.5rem → −2.5rem) ---------- */
+const plates = $$('.parallax');
+const parallaxOn = () => !reduced && innerWidth > 768;
+let ticking = false;
+function updateParallax() {
+  ticking = false;
+  if (!parallaxOn()) { plates.forEach(p => { p.style.transform = ''; }); return; }
+  const rem = parseFloat(getComputedStyle(root).fontSize), vh = innerHeight;
+  plates.forEach(p => {
+    const r = p.parentElement.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > vh + 200) return;
+    const progress = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+    p.style.transform = `translate3d(0,${((0.5 - progress) * 5 * rem).toFixed(2)}px,0)`;
+  });
+}
+const requestParallax = () => { if (!ticking) { ticking = true; requestAnimationFrame(updateParallax); } };
+addEventListener('scroll', requestParallax, { passive: true });
+addEventListener('resize', requestParallax);
+updateParallax();
+
+/* ---------- Anchor links ---------- */
+function goTo(hash) {
+  const target = hash === '#top' ? document.body : document.querySelector(hash);
+  if (!target) return;
+  const offset = hash === '#top' ? 0 : -parseFloat(getComputedStyle(target).scrollMarginTop || 0);
+  if (lenis) lenis.scrollTo(hash === '#top' ? 0 : target, { offset });
+  else if (hash === '#top') scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const hash = a.getAttribute('href');
+  if (hash.length < 2) { e.preventDefault(); return; }
+  e.preventDefault();
+  if (a.closest('.menu')) closeMenu(false);
+  goTo(hash);
+});
+
+/* ---------- Modal menu ---------- */
+const menu = document.getElementById('menu');
+const openBtn = document.getElementById('menuOpen');
+const closeBtn = document.getElementById('menuClose');
+function openMenu() {
+  menu.classList.add('open'); menu.inert = false;
+  openBtn.setAttribute('aria-expanded', 'true');
+  root.classList.add('menu-open');
+  if (lenis) lenis.stop();
+  closeBtn.focus({ preventScroll: true });
+}
+function closeMenu(restoreFocus = true) {
+  if (!menu.classList.contains('open')) return;
+  menu.classList.remove('open'); menu.inert = true;
+  openBtn.setAttribute('aria-expanded', 'false');
+  root.classList.remove('menu-open');
+  if (lenis) lenis.start();
+  if (restoreFocus) openBtn.focus({ preventScroll: true });
+}
+openBtn.addEventListener('click', openMenu);
+closeBtn.addEventListener('click', () => closeMenu());
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+/* ---------- FAQ accordion (measured height) ---------- */
+$$('.faq__btn').forEach(btn => {
+  const panel = document.getElementById(btn.getAttribute('aria-controls'));
+  const content = panel.firstElementChild;
+  let hideTimer;
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    clearTimeout(hideTimer);
+    if (open) {
+      panel.hidden = false;
+      requestAnimationFrame(() => { panel.style.height = content.scrollHeight + 'px'; panel.style.opacity = '1'; });
+    } else {
+      panel.style.height = '0px'; panel.style.opacity = '0';
+      hideTimer = setTimeout(() => { panel.hidden = true; }, reduced ? 0 : 560);
+    }
+    if (lenis) setTimeout(() => lenis.resize(), 600);
+  });
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      if (btn.getAttribute('aria-expanded') === 'true') panel.style.height = content.scrollHeight + 'px';
+    }).observe(content);
+  }
+});
+</script>
+</body>
+</html>
