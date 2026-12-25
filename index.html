@@ -27,11 +27,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   --surface-grey:#f3f3f3;
   --surface-dark:#191917;
   --ink:#191917;
-  --ink-muted:rgba(25,25,23,0.6);
-  --ink-faint:rgba(25,25,23,0.3);
+  --ink-muted:rgba(25,25,23,0.7);
+  --ink-faint:rgba(25,25,23,0.55);
   --on-dark:#ffffff;
-  --on-dark-muted:rgba(255,255,255,0.6);
-  --on-dark-faint:rgba(255,255,255,0.3);
+  --on-dark-muted:rgba(255,255,255,0.7);
+  --on-dark-faint:rgba(255,255,255,0.55);
   --line:rgba(25,25,23,0.2);
   --line-strong:rgba(25,25,23,0.4);
   --line-on-dark:rgba(255,255,255,0.2);
@@ -94,6 +94,14 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
 .plate>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .plate--3x4{aspect-ratio:3/4}
 .plate--3x2{aspect-ratio:3/2}
+.plate--poster{aspect-ratio:880/565}
+.plate--4x3{aspect-ratio:4/3}
+.plate--chart{aspect-ratio:1460/1060;background:#fff;border:1px dashed var(--line)}
+.plate--chart>img{object-fit:contain;padding:1rem}
+.glance{border-top:1px dashed var(--line)}
+.glance__row{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding-block:1.75rem;border-bottom:1px dashed var(--line)}
+.glance__num{font-family:var(--serif);font-size:3rem;line-height:1;color:var(--ink);flex:none}
+.glance__label{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.18em;line-height:1.6;color:var(--ink-faint);text-align:right;max-width:24ch}
 .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:0.75rem;text-align:center;padding:1.5rem;color:var(--ink-faint)}
 .ph::before{content:"";position:absolute;inset:1rem;border:1px dashed var(--line)}
@@ -230,7 +238,7 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
    EXPERIENCE (sticky heading + steps)
    ============================================================ */
 .steps>li{border-top:1px dashed var(--line);padding-block:2.5rem;display:flex;flex-direction:column;gap:1rem}
-.steps__idx{font-family:var(--serif);font-size:4.5rem;line-height:1;color:var(--ink-faint);flex:none}
+.steps__idx{font-family:var(--serif);font-size:4.5rem;line-height:1;color:rgba(25,25,23,0.3);flex:none}
 .steps h3{font-family:var(--sans);font-size:1.5rem;font-weight:500;letter-spacing:0;line-height:1.25;color:var(--ink)}
 .steps__meta{margin-top:0.5rem;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--ink-faint)}
 .steps p.steps__text{margin-top:1rem;max-width:48ch;font-size:1.125rem;line-height:1.625;color:var(--ink-muted)}
@@ -386,7 +394,7 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
   .section-heading h2{font-size:4.5rem}
   .pinned{padding-inline:3rem}
   .pinned h2,.about h2{font-size:3.75rem}
-  .figures__num{font-size:4.5rem}
+  .figures__num,.glance__num{font-size:4.5rem}
   .works__grid{margin-top:6rem;grid-template-columns:repeat(12,1fr);gap:0 2rem}
   .work{grid-column:1 / span 7}
   .work:nth-child(even){grid-column:6 / span 7;margin-top:6rem}
@@ -476,16 +484,12 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
         </dl>
       </div>
     </div>
-    <div class="start-7">
-      <!-- PHOTO 1 of 4 — portrait (3:4).
-           To add your photo, replace the .ph block with:
-           <img src="your-portrait.jpg" alt="Arnav Jagetiya — portrait"> -->
-      <div class="plate plate--3x4" data-anim="plate" data-delay="200">
-        <div class="ph" role="img" aria-label="Portrait photo placeholder">
-          <span class="ph__mark"></span>
-          <span class="ph__label">Portrait photo</span>
-          <span class="ph__hint">Placeholder · 3 : 4</span>
-        </div>
+    <div class="start-7" data-anim="fadeUp" data-delay="200">
+      <div class="glance">
+        <div class="glance__row"><span class="glance__num">40/42</span><span class="glance__label">IBDP Year 1, both terms — Academic Excellence Award</span></div>
+        <div class="glance__row"><span class="glance__num">5/5</span><span class="glance__label">AP Calculus AB, Computer Science A, Computer Science Principles</span></div>
+        <div class="glance__row"><span class="glance__num">Top 10%</span><span class="glance__label">Indian Olympiad Qualifier in Mathematics (IOQM)</span></div>
+        <div class="glance__row"><span class="glance__num">2026</span><span class="glance__label">FIRST Robotics World Championship, Houston — Team Elev8</span></div>
       </div>
     </div>
     <div class="hero__cue" data-anim="fade" data-delay="1400">
@@ -518,11 +522,8 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
 
       <article class="work">
         <figure data-anim="plate">
-          <!-- PHOTO 2 of 4 — FRC robot (3:2). Replace .ph with <img src="..." alt="FRC competition robot — Team Elev8"> -->
-          <div class="parallax"><div class="plate plate--3x2">
-            <div class="ph" role="img" aria-label="Project photo placeholder">
-              <span class="ph__mark"></span><span class="ph__label">FRC robot photo</span><span class="ph__hint">Placeholder · 3 : 2</span>
-            </div>
+          <div class="parallax"><div class="plate plate--poster">
+            <img src="images/team-elev8-frc-championship.jpg" alt="Team Elev8 (FRC Team #7539) with their robot in the Curie Division at the FRC Championship 2026, Houston" width="880" height="565" loading="lazy" decoding="async">
           </div></div>
           <figcaption>
             <div>
@@ -537,11 +538,8 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
 
       <article class="work">
         <figure data-anim="plate">
-          <!-- PHOTO 3 of 4 — Hexapod (3:2). Replace .ph with <img src="..." alt="Hexapod — six-legged walking robot"> -->
-          <div class="parallax"><div class="plate plate--3x2">
-            <div class="ph" role="img" aria-label="Project photo placeholder">
-              <span class="ph__mark"></span><span class="ph__label">Hexapod photo</span><span class="ph__hint">Placeholder · 3 : 2</span>
-            </div>
+          <div class="parallax"><div class="plate plate--4x3">
+            <img src="images/hexapod.jpg" alt="Hexapod — six-legged walking robot" width="1060" height="795" loading="lazy" decoding="async">
           </div></div>
           <figcaption>
             <div>
@@ -556,16 +554,13 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
 
       <article class="work">
         <figure data-anim="plate">
-          <!-- PHOTO 4 of 4 — research / demo site screenshot (3:2). Replace .ph with <img src="..." alt="Accent bias in ASR — research demo"> -->
-          <div class="parallax"><div class="plate plate--3x2">
-            <div class="ph" role="img" aria-label="Project image placeholder">
-              <span class="ph__mark"></span><span class="ph__label">Research demo screenshot</span><span class="ph__hint">Placeholder · 3 : 2</span>
-            </div>
+          <div class="parallax"><div class="plate plate--chart">
+            <img src="images/asr-per-clip-error.png" alt="Box plot of per-clip word error rate for American English and Indian English across whisper-tiny, base, small and medium, n = 60 per group per model" width="1460" height="1060" loading="lazy" decoding="async">
           </div></div>
           <figcaption>
             <div>
               <h3>Accent Bias in Speech Recognition</h3>
-              <p>Research paper &amp; demonstration website</p>
+              <p>Per-clip WER distribution by group and model size</p>
             </div>
             <span class="work__year">2026</span>
           </figcaption>
