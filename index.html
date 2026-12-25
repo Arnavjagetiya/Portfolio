@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__revealsReady)document.documentElement.classList.remove('js');},4000);</script>
 <style>
 /* ============================================================
    RESET + TOKENS
@@ -45,14 +45,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 html{font-size:16px}
 @media (max-width:1920px){html{font-size:0.833333vw}}
 @media (max-width:1440px){html{font-size:1.111111vw}}
-@media (max-width:1024px){html{font-size:1.5625vw}}
-@media (max-width:640px){html{font-size:4.444444vw}}
+@media (max-width:1023.98px){html{font-size:1.5625vw}}
+@media (max-width:639.98px){html{font-size:4.444444vw}}
 
 body{background:#ffffff;color:#191917;font-family:var(--sans);font-size:1rem;line-height:1.5;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 h1,h2,h3{font-family:var(--serif);font-weight:400;text-transform:none;letter-spacing:-0.01em;line-height:1.12}
 ::selection{background:#191917;color:#ffffff}
 :focus-visible{outline:1px dashed currentColor;outline-offset:0.25rem}
+section[tabindex="-1"]:focus{outline:none}
 html.menu-open{overflow:hidden;height:100%;position:relative}
 
 /* ============================================================
@@ -202,7 +203,7 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
 .figures__row:first-child .figures__num{color:var(--on-dark-muted)}
 .figures__label{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.18em;color:var(--on-dark-faint);text-align:right}
 .contact-lines{margin-top:2.5rem;display:flex;flex-direction:column;gap:0.5rem;align-items:center}
-.contact-lines a{font-family:var(--serif);font-size:1.5rem;color:var(--on-dark);transition:color .3s}
+.contact-lines a{font-family:var(--serif);font-size:1.25rem;max-width:100%;overflow-wrap:anywhere;color:var(--on-dark);transition:color .3s}
 .contact-lines span{font-size:0.875rem;color:var(--on-dark-muted)}
 
 /* ============================================================
@@ -248,11 +249,11 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
 .beyond__head>p{max-width:42ch;font-size:1rem;line-height:1.625;color:var(--ink-muted)}
 .beyond__grid{margin-top:4rem;display:grid;grid-template-columns:1fr;gap:3.5rem 2.5rem}
 .entry{border-top:1px dashed var(--line);padding-top:1.25rem;transition:transform .6s var(--ease-out)}
-.entry__row{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem}
+.entry__row{display:flex;flex-direction:column-reverse;gap:0.5rem}
 .entry h3{font-family:var(--sans);font-size:1.25rem;font-weight:500;letter-spacing:0;line-height:1.25;color:var(--ink)}
 .entry__org{font-size:0.875rem;color:var(--ink-muted);margin-top:0.5rem}
 .entry__date{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--ink-faint);margin-top:0.25rem}
-.entry__tag{font-family:var(--serif);font-size:1.25rem;color:var(--ink);flex:none;text-align:right}
+.entry__tag{font-family:var(--serif);font-size:1rem;color:var(--ink);flex:none}
 .entry__text{margin-top:1rem;max-width:52ch;line-height:1.625;color:var(--ink-muted)}
 .center-cta{margin-top:4rem;text-align:center}
 
@@ -272,7 +273,7 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
 .honors .section-heading{margin-bottom:4rem}
 .honors__list{display:grid;grid-template-columns:1fr;column-gap:2rem}
 .honors__list li{border-top:1px dashed var(--line);padding-block:1.5rem;display:flex;align-items:baseline;gap:1.25rem}
-.honors__idx{font-family:var(--serif);font-size:0.875rem;color:var(--ink-muted);flex:none}
+.honors__idx{font-family:var(--serif);font-size:0.875rem;color:var(--ink-muted);flex:none;width:1.5rem}
 .honors__detail{font-size:1rem;color:var(--ink-muted);line-height:1.5}
 .honors__detail b{font-weight:500;color:var(--ink)}
 .honors__date{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--ink-faint);margin-top:0.375rem}
@@ -286,7 +287,8 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
 .faq__q{font-size:1.25rem;font-weight:500;line-height:1.25;color:var(--ink)}
 .faq__plus{font-size:1.5rem;line-height:1;color:var(--ink);transition:transform .45s var(--ease-out);flex:none}
 .faq__btn[aria-expanded="true"] .faq__plus{transform:rotate(45deg)}
-.faq__panel{height:0;opacity:0;overflow:hidden;transition:height .55s var(--ease-out),opacity .55s var(--ease-out)}
+.faq__panel{overflow:hidden;transition:height .55s var(--ease-out),opacity .55s var(--ease-out)}
+.js .faq__panel{height:0;opacity:0}
 .faq__content{padding-bottom:2.5rem}
 .faq__content p{max-width:60ch;font-size:1.125rem;line-height:1.625;color:var(--ink-muted)}
 .faq__content a{color:var(--ink);border-bottom:1px dashed var(--line-strong)}
@@ -317,13 +319,13 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
 .menu.open{visibility:visible;pointer-events:auto;transition-delay:0s}
 .menu__panel{position:absolute;inset:0;background:#191917;transform-origin:top;transform:scaleY(0);transition:transform .4s var(--ease-out)}
 .menu.open .menu__panel{transform:scaleY(1);transition-duration:.6s}
-.menu__content{position:relative;height:100%;display:flex;flex-direction:column;padding:1.5rem 1.5rem 2.5rem;
+.menu__content{position:relative;height:100%;display:flex;flex-direction:column;padding:1.5rem 1.5rem 2.5rem;overflow-y:auto;overscroll-behavior:contain;
   opacity:0;transition:opacity .2s}
 .menu.open .menu__content{opacity:1}
 .menu__top{display:flex;justify-content:space-between;align-items:center}
 .menu__top>span{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.28em;color:var(--on-dark-faint)}
 .menu__close{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.18em;transition:color .3s}
-.menu__nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:0.5rem}
+.menu__nav{flex:1 0 auto;padding-block:2rem;display:flex;flex-direction:column;justify-content:center;gap:0.5rem}
 .menu__link{display:flex;align-items:baseline;gap:1.25rem;opacity:0;transform:translateY(1.5rem);
   transition:opacity .25s,transform .25s}
 .menu.open .menu__link{opacity:1;transform:none;transition:opacity .75s var(--ease-out),transform .75s var(--ease-out);
@@ -353,6 +355,10 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
   .steps__idx{font-size:6rem}
   .steps__body{padding-top:0.75rem}
   .beyond__grid{grid-template-columns:repeat(2,1fr)}
+  .entry__row{flex-direction:row;justify-content:space-between;align-items:flex-start;gap:1.5rem}
+  .entry__tag{font-size:1.25rem;text-align:right}
+  .contact-lines a{font-size:1.5rem}
+  .steps__idx{width:7.5rem}
   .honors__list{grid-template-columns:repeat(2,1fr)}
   .footer__legal{flex-direction:row}
   .menu__link b{font-size:3.75rem}
@@ -410,7 +416,8 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
   .cta--ghost:hover{background:#191917;color:#fff}
   .cta--dark-ghost:hover{background:#fff;color:#191917}
   .header__nav a:hover::before{opacity:1}
-  .entry:hover{transform:translateY(-0.75rem)}
+  .js .entry[data-anim].in{transition:opacity .72s var(--ease-out),transform .6s var(--ease-out)}
+  .entry:hover,.js .entry[data-anim].in:hover{transform:translateY(-0.75rem);transition-delay:0s!important}
   .menu__link:hover b{font-style:italic}
   .menu__close:hover,.contact-lines a:hover,.footer__contact a:hover{color:var(--on-dark-muted)}
   .footer__col a:hover,.menu__social a:hover{color:var(--on-dark)}
@@ -639,7 +646,7 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
       </div>
       <div class="col-5 about__paras">
         <p data-words data-stagger="10">I'm in the International Baccalaureate Diploma Programme at Dhirubhai Ambani International School, Mumbai, after completing my IGCSEs at JBCN International School Borivali.</p>
-        <p data-words data-stagger="10">Robotics is where it started: I founded my school's first World Robot Olympiad team and led it as captain and programming lead, then joined Team Elev8 to program for the FIRST Robotics Competition.</p>
+        <p data-words data-stagger="10">I founded my school's first World Robot Olympiad team and led it as captain and programming lead, then joined Team Elev8 to program for the FIRST Robotics Competition.</p>
         <p data-words data-stagger="10">Alongside that I research machine learning for speech, compete in mathematics, physics and economics, tutor Grade 8 students in maths, debate at Model United Nations, and play guitar.</p>
       </div>
     </div>
@@ -877,19 +884,19 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
     <div class="col-8 faq">
       <div class="faq__row" data-anim="fade" data-delay="0">
         <h3><button class="faq__btn" type="button" id="faq-b1" aria-expanded="false" aria-controls="faq-p1"><span class="faq__q">What did the speech recognition research find?</span><span class="faq__plus" aria-hidden="true">+</span></button></h3>
-        <div class="faq__panel" id="faq-p1" role="region" aria-labelledby="faq-b1" hidden><div class="faq__content"><p>Conducted independent research on accent bias in Automatic Speech Recognition (ASR), focusing on disparities in recognition accuracy between Indian-accented and American-accented English. Improved the performance of the Whisper-Tiny model for Indian-accented English, reducing the reported error rate from 8.86% to 5.93% (a relative reduction of approximately 33%). Published the research paper in the International Journal of Research in Science and Technology (IJRST). Project Website: <a href="https://unicornlabs-henna.vercel.app/" target="_blank" rel="noreferrer noopener">https://unicornlabs-henna.vercel.app/</a></p></div></div>
+        <div class="faq__panel" id="faq-p1" role="region" aria-labelledby="faq-b1"><div class="faq__content"><p>Conducted independent research on accent bias in Automatic Speech Recognition (ASR), focusing on disparities in recognition accuracy between Indian-accented and American-accented English. Improved the performance of the Whisper-Tiny model for Indian-accented English, reducing the reported error rate from 8.86% to 5.93% (a relative reduction of approximately 33%). Published the research paper in the International Journal of Research in Science and Technology (IJRST). Project Website: <a href="https://unicornlabs-henna.vercel.app/" target="_blank" rel="noreferrer noopener">https://unicornlabs-henna.vercel.app/</a></p></div></div>
       </div>
       <div class="faq__row" data-anim="fade" data-delay="80">
         <h3><button class="faq__btn" type="button" id="faq-b2" aria-expanded="false" aria-controls="faq-p2"><span class="faq__q">What is Hexapod?</span><span class="faq__plus" aria-hidden="true">+</span></button></h3>
-        <div class="faq__panel" id="faq-p2" role="region" aria-labelledby="faq-b2" hidden><div class="faq__content"><p>Hexapod is a six-legged, camera-equipped walking robot capable of navigating beneath rubble and through narrow gaps for surveillance in areas inaccessible to humans. Developed in alignment with the WRO 2025 theme, <i>Earth Allies</i>. Won a Gold Medal and a cash prize of INR 5,000 (~USD 54) at the Young Creators League 2025, Plaksha University; received a Certificate of Recognition at the Grand Exhibition.</p></div></div>
+        <div class="faq__panel" id="faq-p2" role="region" aria-labelledby="faq-b2"><div class="faq__content"><p>Hexapod is a six-legged, camera-equipped walking robot capable of navigating beneath rubble and through narrow gaps for surveillance in areas inaccessible to humans. Developed in alignment with the WRO 2025 theme, <i>Earth Allies</i>. Won a Gold Medal and a cash prize of INR 5,000 (~USD 54) at the Young Creators League 2025, Plaksha University; received a Certificate of Recognition at the Grand Exhibition.</p></div></div>
       </div>
       <div class="faq__row" data-anim="fade" data-delay="160">
         <h3><button class="faq__btn" type="button" id="faq-b3" aria-expanded="false" aria-controls="faq-p3"><span class="faq__q">What did you do on Team Elev8?</span><span class="faq__plus" aria-hidden="true">+</span></button></h3>
-        <div class="faq__panel" id="faq-p3" role="region" aria-labelledby="faq-b3" hidden><div class="faq__content"><p>Programmed the hub, shooter and swerve drive mechanisms for a robot designed to shoot balls into a hub. Led an 8–10-member scouting team selected from the existing robotics team during the competition; coordinated data collection and analysis of competing robots, liaised with mentors and other team captains, and facilitated strategic alliance formation.</p></div></div>
+        <div class="faq__panel" id="faq-p3" role="region" aria-labelledby="faq-b3"><div class="faq__content"><p>Programmed the hub, shooter and swerve drive mechanisms for a robot designed to shoot balls into a hub. Led an 8–10-member scouting team selected from the existing robotics team during the competition; coordinated data collection and analysis of competing robots, liaised with mentors and other team captains, and facilitated strategic alliance formation.</p></div></div>
       </div>
       <div class="faq__row" data-anim="fade" data-delay="240">
         <h3><button class="faq__btn" type="button" id="faq-b4" aria-expanded="false" aria-controls="faq-p4"><span class="faq__q">How can I reach you?</span><span class="faq__plus" aria-hidden="true">+</span></button></h3>
-        <div class="faq__panel" id="faq-p4" role="region" aria-labelledby="faq-b4" hidden><div class="faq__content"><p>Mobile No.: <a href="tel:+919136911977">+91 91369 11977</a> · Email ID: <a href="mailto:jagetiya.arnav2009@gmail.com">jagetiya.arnav2009@gmail.com</a></p></div></div>
+        <div class="faq__panel" id="faq-p4" role="region" aria-labelledby="faq-b4"><div class="faq__content"><p>Mobile No.: <a href="tel:+919136911977">+91 91369 11977</a> · Email ID: <a href="mailto:jagetiya.arnav2009@gmail.com">jagetiya.arnav2009@gmail.com</a></p></div></div>
       </div>
     </div>
   </div>
@@ -953,7 +960,7 @@ html.menu-open{overflow:hidden;height:100%;position:relative}
      ============================================================ -->
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
   <div class="menu__panel"></div>
-  <div class="menu__content">
+  <div class="menu__content" data-lenis-prevent>
     <div class="menu__top">
       <span>Menu</span>
       <button class="menu__close" type="button" id="menuClose">Close ✕</button>
@@ -1043,6 +1050,7 @@ function reveal(el) {
 }
 const targets = $$('[data-anim],[data-lines],[data-words]');
 function startReveals() {
+  window.__revealsReady = true;
   if (reduced || !('IntersectionObserver' in window)) { targets.forEach(el => el.classList.add('in')); return; }
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } });
@@ -1092,8 +1100,11 @@ function goTo(hash) {
   if (lenis) lenis.scrollTo(hash === '#top' ? 0 : target, { offset });
   else if (hash === '#top') scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  if (hash !== '#top') { target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }
+  try { history.pushState(null, '', hash === '#top' ? location.pathname + location.search : hash); } catch (err) {}
 }
 document.addEventListener('click', e => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const a = e.target.closest('a[href^="#"]');
   if (!a) return;
   const hash = a.getAttribute('href');
@@ -1107,8 +1118,10 @@ document.addEventListener('click', e => {
 const menu = document.getElementById('menu');
 const openBtn = document.getElementById('menuOpen');
 const closeBtn = document.getElementById('menuClose');
+const pageParts = $$('header.header, main, footer.footer');
 function openMenu() {
   menu.classList.add('open'); menu.inert = false;
+  pageParts.forEach(el => { el.inert = true; });
   openBtn.setAttribute('aria-expanded', 'true');
   root.classList.add('menu-open');
   if (lenis) lenis.stop();
@@ -1117,6 +1130,7 @@ function openMenu() {
 function closeMenu(restoreFocus = true) {
   if (!menu.classList.contains('open')) return;
   menu.classList.remove('open'); menu.inert = true;
+  pageParts.forEach(el => { el.inert = false; });
   openBtn.setAttribute('aria-expanded', 'false');
   root.classList.remove('menu-open');
   if (lenis) lenis.start();
@@ -1130,6 +1144,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 $$('.faq__btn').forEach(btn => {
   const panel = document.getElementById(btn.getAttribute('aria-controls'));
   const content = panel.firstElementChild;
+  panel.hidden = true;
   let hideTimer;
   btn.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') !== 'true';
